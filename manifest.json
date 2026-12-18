@@ -3,6 +3,14 @@
     "guid": "a29226c3-9596-4732-b010-edf49a33c6fb",
     "versions": [
       {
+        "version": "1.0.1.0",
+        "changelog": "https://github.com/Trunkster1/Jellyseek/releases/tag/v1.0.1",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Trunkster1/Jellyseek/releases/download/v1.0.1/jellyseek_1.0.1.0.zip",
+        "checksum": "b48bf39b8c5967b37262f68c7fe9ace0",
+        "timestamp": "2026-12-18T19:55:14Z"
+      },
+      {
         "version": "1.0.0.0",
         "changelog": "https://github.com/Trunkster1/Jellyseek/releases/tag/v1.0.0",
         "targetAbi": "12.0.0.0",
