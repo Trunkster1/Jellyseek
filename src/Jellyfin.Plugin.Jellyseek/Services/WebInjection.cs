@@ -84,8 +84,12 @@ public class WebInjection : IHostedService
         var json = JsonSerializer.Serialize(new Dictionary<string, string>
         {
             ["id"] = Plugin.PluginGuid,
-            // A regular expression: match index.html exactly, not script chunks named like "...index-html...js".
-            ["fileNamePattern"] = @"(^|/)index\.html$",
+            // File Transformation groups transformations by this exact text and, for each file, runs only
+            // the group whose text equals the file name, falling back to regex matching only when there is
+            // none. Other plugins register "index.html", so it must be exactly that to join their group.
+            // As a regex it also matches script chunks like "...index-html....js"; TransformIndex leaves any
+            // file without </body> untouched, so those are safe.
+            ["fileNamePattern"] = "index.html",
             ["callbackAssembly"] = typeof(WebInjection).Assembly.FullName ?? string.Empty,
             ["callbackClass"] = typeof(WebInjection).FullName ?? string.Empty,
             ["callbackMethod"] = nameof(TransformIndex),
