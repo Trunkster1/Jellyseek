@@ -22,18 +22,21 @@ A Jellyfin plugin that lets you request music from Soulseek. Search from inside 
 
 ### From the plugin repository
 
-1. In Jellyfin, go to **Dashboard → Plugins → Repositories** (in older layouts, **Catalog → ⚙**).
-2. Add this repository URL:
+1. In Jellyfin, go to **Dashboard → Plugins → Repositories** and press **+**.
+2. Add a repository named `Jellyseek` with this URL:
    ```
-   https://raw.githubusercontent.com/OWNER/REPO/main/manifest.json
+   https://raw.githubusercontent.com/Trunkster1/Jellyseek/main/manifest.json
    ```
-   Replace `OWNER/REPO` with this repository's path on GitHub.
-3. Install **Jellyseek** from the catalogue and restart Jellyfin.
+3. Go to **Catalogue**, install **Jellyseek**, and restart Jellyfin.
+4. Optional: install **File Transformation** too, for the Jellyseek button in the web interface. It comes from its own plugin repository; see [its page](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) for the URL.
 
 ### Manually
 
-1. Download the zip from [Releases](../../releases).
-2. Put `Jellyfin.Plugin.Jellyseek.dll` in a folder named `Jellyseek` inside Jellyfin's `plugins` folder.
+1. Download the latest zip from [Releases](https://github.com/Trunkster1/Jellyseek/releases).
+2. Unzip it. Put `Jellyfin.Plugin.Jellyseek.dll` in a new folder named `Jellyseek` inside Jellyfin's `plugins` folder, which is in Jellyfin's data folder. For example:
+   - Docker: `/config/plugins/Jellyseek/`
+   - Linux package: `/var/lib/jellyfin/plugins/Jellyseek/`
+   - Windows: `C:\ProgramData\Jellyfin\Server\plugins\Jellyseek\`
 3. Restart Jellyfin.
 
 ## Set up slskd
