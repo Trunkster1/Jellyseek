@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "a29226c3-9596-4732-b010-edf49a33c6fb",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "https://github.com/Trunkster1/Jellyseek/releases/tag/v1.0.0",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Trunkster1/Jellyseek/releases/download/v1.0.0/jellyseek_1.0.0.0.zip",
+        "checksum": "18381ebf319db2f9ab942ffe3c058295",
+        "timestamp": "2026-12-18T01:56:43Z"
+      }
+    ],
+    "name": "Jellyseek",
+    "description": "Search Soulseek through slskd from Jellyfin, pick a result, and the whole album downloads and is filed into your music library.",
+    "overview": "Request music from Soulseek (via slskd)",
+    "owner": "Trunkster1",
+    "category": "General"
+  }
+]
