@@ -668,40 +668,104 @@
         mount(host, { settings: false });
     }
 
-    // Only the classic header; the React app bar must not have nodes inserted into it.
-    var HEADER_SELECTORS = ['.skinHeader .headerRight'];
-
-    function placeButton() {
-        if (document.querySelector('.jsk-headerbtn')) {
-            return true;
+    // Is the element actually on screen and not covered by something else?
+    function isShown(el) {
+        if (!el || !el.isConnected) {
+            return false;
         }
 
-        for (var i = 0; i < HEADER_SELECTORS.length; i++) {
-            var container = document.querySelector(HEADER_SELECTORS[i]);
-            if (container) {
-                var button = h('button', {
-                    class: 'jsk-headerbtn headerButton',
-                    type: 'button',
-                    title: 'Jellyseek',
-                    'aria-label': 'Jellyseek',
-                    onclick: openOverlay
-                });
-                button.innerHTML = ICON;
-                container.insertBefore(button, container.firstChild);
-                var fab = document.querySelector('.jsk-fab');
-                if (fab) {
-                    fab.remove();
-                }
+        var rect = el.getBoundingClientRect();
+        if (rect.width < 2 || rect.height < 2) {
+            return false;
+        }
 
-                return true;
+        var style = window.getComputedStyle(el);
+        if (style.visibility === 'hidden' || style.display === 'none' || Number(style.opacity) === 0) {
+            return false;
+        }
+
+        var x = rect.left + rect.width / 2;
+        var y = rect.top + rect.height / 2;
+        if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) {
+            return false;
+        }
+
+        var hit = document.elementFromPoint(x, y);
+        return !!hit && (hit === el || el.contains(hit));
+    }
+
+    function firstShown(selector) {
+        var list = document.querySelectorAll(selector);
+        for (var i = 0; i < list.length; i++) {
+            if (isShown(list[i])) {
+                return list[i];
             }
         }
 
-        return false;
+        return null;
+    }
+
+    function removeFab() {
+        var fab = document.querySelector('.jsk-fab');
+        if (fab) {
+            fab.remove();
+        }
+    }
+
+    function onVideoPage() {
+        return /\/video\b/.test(window.location.hash || '') || !!document.fullscreenElement;
+    }
+
+    // Put the button in the visible header, next to the search button. Only the classic header is used;
+    // nodes are never inserted into the React app bar.
+    function placeButton() {
+        var existing = document.querySelector('.jsk-headerbtn');
+        if (existing && isShown(existing)) {
+            removeFab();
+            return true;
+        }
+
+        if (existing) {
+            existing.remove();
+        }
+
+        var button = h('button', {
+            class: 'jsk-headerbtn headerButton',
+            type: 'button',
+            title: 'Jellyseek',
+            'aria-label': 'Jellyseek',
+            onclick: openOverlay
+        });
+        button.innerHTML = ICON;
+
+        var search = firstShown('.skinHeader .headerSearchButton, .headerRight .headerSearchButton');
+        if (search && search.parentNode) {
+            search.parentNode.insertBefore(button, search);
+        } else {
+            var container = firstShown('.skinHeader .headerRight');
+            if (!container) {
+                return false;
+            }
+
+            container.insertBefore(button, container.firstChild);
+        }
+
+        if (!isShown(button)) {
+            button.remove();
+            return false;
+        }
+
+        removeFab();
+        return true;
     }
 
     function placeFloatingButton() {
-        if (document.querySelector('.jsk-headerbtn') || document.querySelector('.jsk-fab')) {
+        if (onVideoPage()) {
+            removeFab();
+            return;
+        }
+
+        if (document.querySelector('.jsk-fab')) {
             return;
         }
 
@@ -719,31 +783,25 @@
 
         buttonStarted = true;
         injectStyle();
-        var observer = null;
 
         function enable() {
-            if (!placeButton()) {
-                window.setTimeout(function () {
-                    if (!placeButton()) {
-                        placeFloatingButton();
-                    }
-                }, 5000);
-            }
-
-            // The web client rebuilds its header when navigating, so put the button back when needed.
-            var pending = false;
-            observer = new MutationObserver(function () {
-                if (pending) {
+            var misses = 0;
+            function tick() {
+                if (placeButton()) {
+                    misses = 0;
                     return;
                 }
 
-                pending = true;
-                window.setTimeout(function () {
-                    pending = false;
-                    placeButton();
-                }, 400);
-            });
-            observer.observe(document.body, { childList: true, subtree: true });
+                // The header can be briefly hidden while pages change, so wait a few checks before
+                // falling back to the round button in the corner.
+                misses++;
+                if (misses >= 3) {
+                    placeFloatingButton();
+                }
+            }
+
+            tick();
+            window.setInterval(tick, 1500);
         }
 
         // Wait until someone is signed in, then ask the server whether to show the button.
