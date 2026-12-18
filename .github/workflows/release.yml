@@ -1,11 +1,10 @@
 name: Release
 
-# Publish a release on GitHub (or push a tag) named like v1.0.0. This builds the plugin,
+# Publish a release on GitHub with a tag like v1.0.0. This builds the plugin,
 # attaches it to the release, and adds the version to manifest.json, the plugin repository
-# file Jellyfin reads.
+# file Jellyfin reads. (Only one trigger, so each version is built exactly once and the
+# checksum in manifest.json always matches the zip attached to the release.)
 on:
-  push:
-    tags: ['v*']
   release:
     types: [published]
 
@@ -13,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref_name }}
+  group: release
   cancel-in-progress: false
 
 jobs:

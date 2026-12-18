@@ -155,7 +155,7 @@ The plugin is `src/Jellyfin.Plugin.Jellyseek/bin/Release/net10.0/Jellyfin.Plugin
 
 ## Releasing
 
-On GitHub, go to **Releases → Draft a new release**, create a tag such as `v1.0.1`, and publish it. Pushing a tag such as `v1.0.1` works too. Either way, the **Release** workflow then:
+On GitHub, go to **Releases → Draft a new release**, create a tag such as `v1.0.1`, and publish it. The **Release** workflow then:
 
 1. builds the plugin;
 2. attaches a zip to a GitHub release;
