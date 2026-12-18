@@ -41,8 +41,9 @@ public class WebInjection : IHostedService
             return contents;
         }
 
+        // Only ever touch an HTML page; anything else is returned unchanged.
         var end = contents.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase);
-        return end >= 0 ? contents.Insert(end, ScriptTag) : contents + ScriptTag;
+        return end >= 0 ? contents.Insert(end, ScriptTag) : contents;
     }
 
     /// <inheritdoc />
@@ -83,7 +84,8 @@ public class WebInjection : IHostedService
         var json = JsonSerializer.Serialize(new Dictionary<string, string>
         {
             ["id"] = Plugin.PluginGuid,
-            ["fileNamePattern"] = "index.html",
+            // A regular expression: match index.html exactly, not script chunks named like "...index-html...js".
+            ["fileNamePattern"] = @"(^|/)index\.html$",
             ["callbackAssembly"] = typeof(WebInjection).Assembly.FullName ?? string.Empty,
             ["callbackClass"] = typeof(WebInjection).FullName ?? string.Empty,
             ["callbackMethod"] = nameof(TransformIndex),

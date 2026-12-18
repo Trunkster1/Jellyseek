@@ -668,7 +668,8 @@
         mount(host, { settings: false });
     }
 
-    var HEADER_SELECTORS = ['.skinHeader .headerRight', '.headerRight', 'header .MuiToolbar-root > div:last-child'];
+    // Only the classic header; the React app bar must not have nodes inserted into it.
+    var HEADER_SELECTORS = ['.skinHeader .headerRight'];
 
     function placeButton() {
         if (document.querySelector('.jsk-headerbtn')) {
