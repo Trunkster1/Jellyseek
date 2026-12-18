@@ -7,8 +7,8 @@
         "changelog": "https://github.com/Trunkster1/Jellyseek/releases/tag/v1.0.0",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://github.com/Trunkster1/Jellyseek/releases/download/v1.0.0/jellyseek_1.0.0.0.zip",
-        "checksum": "18381ebf319db2f9ab942ffe3c058295",
-        "timestamp": "2026-12-18T01:56:43Z"
+        "checksum": "4d76578bf3e2c50f41f38799cb645f42",
+        "timestamp": "2026-12-18T01:57:10Z"
       }
     ],
     "name": "Jellyseek",
